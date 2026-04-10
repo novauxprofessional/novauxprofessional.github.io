@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UX Consultant | NovauxProfessional LLC</title>
+  <meta name="description" content="Professional UX consulting website for NovauxProfessional LLC." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121937;
+      --panel: rgba(255,255,255,0.08);
+      --panel-strong: rgba(255,255,255,0.12);
+      --text: #f4f7fb;
+      --muted: #c0c7d6;
+      --accent: #7c9cff;
+      --accent-2: #8ef0d3;
+      --line: rgba(255,255,255,0.12);
+      --shadow: 0 20px 50px rgba(0,0,0,0.35);
+      --radius: 22px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(124,156,255,0.28), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(142,240,211,0.16), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(124,156,255,0.14), transparent 28%),
+        linear-gradient(160deg, #060914 0%, #0b1020 45%, #101935 100%);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.2));
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 12, 26, 0.55);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #08101f;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #9b8cff);
+      color: white;
+      box-shadow: 0 12px 24px rgba(124,156,255,0.24);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero {
+      padding: 76px 0 52px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-card,
+    .card,
+    .contact-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-copy {
+      padding: 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(142,240,211,0.18), transparent 70%);
+      right: -60px;
+      top: -50px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--accent-2);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    h1, h2, h3 { margin: 0; }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 4.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      max-width: 11ch;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.75;
+      max-width: 62ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .portrait {
+      min-height: 320px;
+      border-radius: 20px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02)),
+        radial-gradient(circle at top, rgba(124,156,255,0.25), transparent 45%),
+        #111935;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .portrait-badge {
+      width: 110px;
+      height: 110px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(124,156,255,0.95), rgba(142,240,211,0.9));
+      color: #07101f;
+      display: grid;
+      place-items: center;
+      font-size: 2.6rem;
+      font-weight: 800;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.28);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    section {
+      padding: 26px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 56ch;
+      line-height: 1.7;
+    }
+
+    .grid-3,
+    .grid-2 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card {
+      padding: 26px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(124,156,255,0.35);
+    }
+
+    .card .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(124,156,255,0.14);
+      border: 1px solid rgba(124,156,255,0.22);
+      margin-bottom: 18px;
+      font-size: 1.3rem;
+    }
+
+    .card p, .timeline p, .contact-panel p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin: 12px 0 0;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      padding: 24px;
+      border-radius: 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .timeline-step {
+      width: 70px;
+      height: 70px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(124,156,255,0.24), rgba(142,240,211,0.14));
+      border: 1px solid rgba(255,255,255,0.08);
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .quote {
+      padding: 28px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(124,156,255,0.12), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text);
+      font-size: 1.06rem;
+      line-height: 1.8;
+    }
+
+    .contact-panel {
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .contact-item {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 38px 0 58px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .muted { color: var(--muted); }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy { padding: 34px 26px; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav>
+        <a class="brand" href="#top" aria-label="Home">
+          <div class="brand-mark">UX</div>
+          <div>
+            <div>NovauxProfessional LLC</div>
+            <div class="muted" style="font-size: 0.88rem; font-weight: 500;">UX Consulting</div>
+          </div>
+        </a>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#approach">Approach</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">User Experience Strategy · Research · Product Design</div>
+          <h1>Designing digital experiences people trust.</h1>
+          <p class="lead">We help organizations turn complex products into clear, thoughtful, and user-centered experiences. With over 10 years of experience delivering UX work in large-scale organizations, NovauxProfessional LLC supports teams in improving usability, elevating product quality, and aligning design decisions with business goals.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Book a Consultation</a>
+            <a href="#services" class="btn btn-secondary">Explore Services</a>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <strong>UX Strategy</strong>
+              <span>Clarifying product direction with user-centered thinking.</span>
+            </div>
+            <div class="stat">
+              <strong>Research-Led</strong>
+              <span>Insights that reduce friction and reveal opportunities.</span>
+            </div>
+            <div class="stat">
+              <strong>Design Impact</strong>
+              <span>Interfaces built for clarity, confidence, and conversion.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div>
+            <div class="portrait" aria-hidden="true">
+              <div class="portrait-badge">UX</div>
+            </div>
+            <h3 style="font-size: 1.55rem; margin-bottom: 8px;">Professional UX consulting for modern teams</h3>
+            <p class="muted" style="line-height: 1.75;">
+              From discovery to polished interfaces, Anahita supports startups, small businesses, and growing product teams with practical UX guidance and elegant design direction.
+            </p>
+          </div>
+          <div class="tag-list">
+            <div class="tag">UX Audit</div>
+            <div class="tag">User Research</div>
+            <div class="tag">Wireframes</div>
+            <div class="tag">Prototyping</div>
+            <div class="tag">Design Systems</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Services</div>
+            <h2 style="font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.03em;">How NovauxProfessional LLC can help</h2>
+          </div>
+          <p>
+            Consulting engagements are tailored to the stage of your product, your team’s capacity, and the user experience challenges you need to solve.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">🔎</div>
+            <h3>UX Audits</h3>
+            <p>Identify usability gaps, friction points, and opportunities for improvement across your website, app, or internal product flows.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🧭</div>
+            <h3>User Research</h3>
+            <p>Understand behavior, needs, and decision-making through interviews, journey mapping, heuristic analysis, and structured findings.</p>
+          </article>
+          <article class="card">
+            <div class="icon">✨</div>
+            <h3>Interface Design</h3>
+            <p>Create clean, intuitive, and scalable designs that improve clarity, strengthen trust, and support product growth.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Approach</div>
+            <h2 style="font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.03em;">A thoughtful process from insight to execution</h2>
+          </div>
+          <p>
+            The work balances research, design clarity, and business alignment so decisions feel grounded rather than decorative.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-step">01</div>
+            <div>
+              <h3>Discover</h3>
+              <p>Review your current product, business goals, and user experience challenges to define the right scope and priorities.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-step">02</div>
+            <div>
+              <h3>Research</h3>
+              <p>Gather meaningful signals through stakeholder input, user feedback, journey analysis, and experience evaluation.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-step">03</div>
+            <div>
+              <h3>Design</h3>
+              <p>Translate findings into clearer flows, stronger information architecture, and refined interfaces that support user confidence.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-step">04</div>
+            <div>
+              <h3>Deliver</h3>
+              <p>Provide strategic recommendations, polished design assets, and practical next steps your team can apply immediately.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container grid-2">
+        <div class="card">
+          <div class="eyebrow">About</div>
+          <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.03em;">About</h2>
+          <p>NovauxProfessional LLC brings over 10 years of UX experience working with major organizations and enterprise-grade products. The work focuses on reducing friction, improving user trust, and bringing clarity to complex product decisions.</p>
+          <p>The focus is on strategic thinking, high-quality UX execution, and building scalable, elegant user experiences.</p>
+        </div>
+        <div class="quote">
+          “Great user experience is not only about beauty. It is about making products feel easier, clearer, and more human at every touchpoint.”
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <div class="eyebrow">Contact</div>
+            <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.03em;">Let’s talk about your product</h2>
+            <p>
+              Whether you need a UX review, design direction, or support shaping a better customer journey, Anahita is available for consulting engagements through NovauxProfessional LLC.
+            </p>
+            <div class="contact-list">
+              <div class="contact-item"><strong>Email:</strong> novauxprofessional@gmail.com</div>
+              <div class="contact-item"><strong>Company:</strong> NovauxProfessional LLC</div>
+              <div class="contact-item"><strong>Phone:</strong> 2403020810</div>
+            </div>
+          </div>
+          <div class="card" style="margin: 0;">
+            <h3>Recommended next step</h3>
+            <p>
+              Replace the placeholder email with your contact address, add a portfolio link if available, and publish this file as <strong>index.html</strong> in your GitHub repository.
+            </p>
+            <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
+              <a class="btn btn-primary" href="mailto:novauxprofessional@gmail.com">Email Anahita</a>
+              <a class="btn btn-secondary" href="#top">Back to Top</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> NovauxProfessional LLC · UX Consulting</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
